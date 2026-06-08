@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Success</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 350px;
+            box-shadow: 0px 0px 15px gray;
+            text-align: center;
+        }
+
+        .success {
+            color: green;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .row {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="success">Payment Created Successfully</div>
+
+    <div class="row" id="orderId"></div>
+    <div class="row" id="amount"></div>
+    <div class="row" id="status"></div>
+</div>
+
+<script>
+    const data = JSON.parse(localStorage.getItem("paymentData"));
+
+    document.getElementById("orderId").innerHTML = "Order ID: " + data.id;
+    document.getElementById("amount").innerHTML = "Amount: " + data.amount;
+    document.getElementById("status").innerHTML = "Status: " + data.status;
+</script>
+
+</body>
+</html>
